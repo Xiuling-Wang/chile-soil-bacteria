@@ -8,7 +8,7 @@ out <- args[2]
 dir.create(out, showWarnings=FALSE, recursive=TRUE)
 pools <- c("iDNA","eDNA")
 
-book <- file.path(args[1],"Tables_A1-A6_Bacteria.xlsx")
+book <- file.path(args[1],"Tables_A1-A8_Bacteria.xlsx")
 panel <- function(sheet,range=NULL) as.data.frame(read_excel(book,sheet=sheet,range=range))
 compact <- function(f, row_names=1L) {
   read.delim(file.path(here,"inputs",paste0(f,".tsv")),row.names=row_names,
@@ -123,5 +123,49 @@ for (f in unique(ct$figure)) {
   agree(ct[sel,c(6:8,10)],ref[sel,c(6:8,10)],f)
 }
 save_table(ct,"Correlations.tsv")
+# Match each module to its pH coefficient and the site and depth indicators.
+# All correlations refer to the same 48 site-by-depth means.
+ph <- subset(ct, figure == "A9" & second == "pH")
+terms <- subset(ct, figure %in% c("A10","A11"))
+ii <- match(terms$first, ph$first)
+stopifnot(length(ii)==17L*(4L+12L), !anyNA(ii), !anyDuplicated(ph$first),
+          all(terms$n==48L),all(ph$n==48L))
+save_table(data.frame(module=terms$first,pH_r=ph$r[ii],pH_p=ph$p[ii],
+                      indicator=ifelse(terms$figure=="A10","site","depth_cm"),
+                      level=terms$second,r=terms$r,p=terms$p,n=terms$n,
+                      adjustment=terms$adjustment),"Module_environment.tsv")
+# A7 separates profile contrasts from the 219-library model.
+pr <- panel("Table A7","A3:G7")
+sm <- panel("Table A7","A11:C14")
+lib <- panel("Table A8","A3:J260")
+stopifnot(nrow(pr)==4L,all(pr[[2]]==12L),all(pr[[3]]==c(116,12,76,116)),
+          all(sm[[2]]==219L),all(sm[[1]]==c("Site","Depth","DNA pool")),
+          all(pr[[6]]>=0 & pr[[6]]<=1),all(pr[[7]]>=0 & pr[[7]]<=1),
+          !anyDuplicated(lib[[5]]),nrow(lib)==257L,all(lib[[9]]>=0 & lib[[9]]<=9435))
+save_table(pr,"A7_profile_contrasts.tsv")
+save_table(sm,"A7_sample_model.tsv")
+agree(100*lib[[9]]/9435,lib[[10]],"A8 AD3 percentages")
+key <- paste(lib[[1]],lib[[2]],lib[[3]])
+ii <- which(lib[[4]]=="iDNA")
+ee <- which(lib[[4]]=="eDNA")
+stopifnot(!anyDuplicated(key[ii]),!anyDuplicated(key[ee]))
+jj <- ee[match(key[ii],key[ee])]
+ii <- ii[!is.na(jj)]
+jj <- jj[!is.na(jj)]
+paired <- data.frame(site=lib[[1]][ii],profile=lib[[2]][ii],depth=lib[[3]][ii],
+                     iDNA=lib[[5]][ii],eDNA=lib[[5]][jj],
+                     Shannon_diff=lib[[7]][jj]-lib[[7]][ii],
+                     Simpson_diff=lib[[8]][jj]-lib[[8]][ii])
+stopifnot(nrow(paired)==116L,sum(paired$Shannon_diff>0)==105L,sum(paired$Simpson_diff>0)==93L)
+save_table(paired,"A8_paired_eDNA_minus_iDNA.tsv")
+na <- lib[[1]]=="NA" & lib[[4]]=="iDNA"
+deep <- as.numeric(sub("[^0-9].*$","",lib[[3]]))>=20
+pit <- tapply(lib[[10]][na&deep],lib[[2]][na&deep],mean)
+stopifnot(round(mean(lib[[10]][na&!deep]),1)==16.3,all(sort(round(pit))==c(44,45,48)))
+save_table(data.frame(depth_cm=c("0–20",rep("below 20",length(pit))),
+                      profile=c("All",names(pit)),AD3_pct=c(mean(lib[[10]][na&!deep]),pit)),
+           "A8_NA_AD3.tsv")
+message("Checked A7 and A8. Matched 257 libraries, 116 pairs and NA AD3 means.")
+
 writeLines(capture.output(sessionInfo()),file.path(out,"session.txt"))
 message("Matched two models, 22 terms, 816 summaries and 1,228 correlations.")

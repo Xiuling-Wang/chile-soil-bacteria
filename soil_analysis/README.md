@@ -2,14 +2,14 @@
 
 ## Run from the repository root
 
-Download `Tables_A1-A6_Bacteria.xlsx` from [Zenodo 1.1.0](https://doi.org/10.5281/zenodo.25267223). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_A1-A8_Bacteria.xlsx` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, rdacca.hp 1.1-1 and readxl 1.4.5.
 
 ```sh
-SUPP="/path/to/V95_Supplementary_Materials"
-OUT="results_v95_bacteria"
-Rscript --vanilla dissertation_v95/run.R "$SUPP" "$OUT"
+SUPP="/path/to/supplementary_materials"
+OUT="results_bacteria"
+Rscript --vanilla soil_analysis/run.R "$SUPP" "$OUT"
 ```
 
 ## Calculations and checks
@@ -31,7 +31,7 @@ The compact tables in `inputs/` supply distances, genus counts, group membership
 `prepare_community.R` optionally reconstructs the compact community files from the processed bacterial count and taxonomy matrices (9,435 reads per library). The source matrices must have matching ASV row names. The taxonomy table needs a `Genus` column. These large source matrices are separate from the supplement.
 
 ```sh
-Rscript --vanilla dissertation_v95/prepare_community.R asv_rare_200.txt tax_rare_200.txt env_2024.csv "$SUPP/Tables_A1-A6_Bacteria.xlsx" regenerated_inputs
+Rscript --vanilla soil_analysis/prepare_community.R asv_rare_200.txt tax_rare_200.txt env_2024.csv "$SUPP/Tables_A1-A8_Bacteria.xlsx" regenerated_inputs
 ```
 
 ### Soil measurements
@@ -43,5 +43,13 @@ At Santa Gracia (SG), pH and conductivity follow the depth register. Total C, to
 For an independent reconstruction, use the [pinned 2024 metadata](https://github.com/Xiuling-Wang/chile-soil-archaea/blob/c9d29a18e5276762728497a8f25d0c92988eab6e/data/env_2024.csv) and the optional command below. Only the original archived file is accepted. The distributed table already has the corrected layer order.
 
 ```sh
-Rscript --vanilla dissertation_v95/soil.R /path/to/env_2024.csv bacteria reproduced_soil.tsv
+Rscript --vanilla soil_analysis/soil.R /path/to/env_2024.csv bacteria reproduced_soil.tsv
 ```
+
+## Additional summaries
+
+The output `Module_environment.tsv` joins the pH coefficients in A9 to all four site indicators in A10 and all twelve layer indicators in A11 for each of the 17 modules. The correlations use 48 site–depth means. A layer coefficient describes the transect as a whole. The p-values are unadjusted.
+
+## A7 and A8 · Composition and diversity
+
+Table A7 separates PERMANOVA contrasts among profiles and within profiles from the 219-library sample model. The script exports the two sets of estimates separately. The profile-level procedure is in [check_chapter2.R](../dissertation_v21/check_chapter2.R). From Table A8 the script checks AD3 percentages for 257 libraries, calculates paired differences (eDNA minus iDNA) for 116 soils, and summarizes AD3 in Nahuelbuta iDNA.

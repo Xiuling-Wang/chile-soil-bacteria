@@ -1,5 +1,5 @@
 # Optional reconstruction of the compact inputs from the 9,435-read tables.
-# Usage: Rscript prepare_community.R asv_rare_200.txt tax_rare_200.txt env_2024.csv Tables_A1-A6_Bacteria.xlsx OUT
+# Usage: Rscript prepare_community.R asv_rare_200.txt tax_rare_200.txt env_2024.csv Tables_A1-A8_Bacteria.xlsx OUT
 args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)==5L)
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=",commandArgs(),value=TRUE)[1])))
