@@ -2,7 +2,7 @@
 
 ## Run from the repository root
 
-Download `Tables_A1-A8_Bacteria.xlsx` from [Zenodo 1.1.1](https://doi.org/10.5281/zenodo.25336667). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
+Download `Tables_A1-A8_Bacteria.xlsx` from [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469). `SUPP` must point to the folder containing the unzipped files. Set `OUT` to a separate results directory. The script checks the calculated tables against the release and records the R session.
 
 Tested with R 4.5.1, vegan 2.7-2, permute 0.9-8, rdacca.hp 1.1-1 and readxl 1.4.5.
 
@@ -53,3 +53,23 @@ The output `Module_environment.tsv` joins the pH coefficients in A9 to all four 
 ## A7 and A8 · Composition and diversity
 
 Table A7 separates PERMANOVA contrasts among profiles and within profiles from the 219-library sample model. The script exports the two sets of estimates separately. The profile-level procedure is in [check_chapter2.R](../dissertation_v21/check_chapter2.R). From Table A8 the script checks AD3 percentages for 257 libraries, calculates paired differences (eDNA minus iDNA) for 116 soils, and summarizes AD3 in Nahuelbuta iDNA.
+
+## Supporting measurements
+
+The qPCR sheet uses the three technical replicates per pool in inputs/qPCR_replicates.tsv. Library IDs match the paired soil keys. There are 123 complete pairs among 144 positions, with more copies in eDNA in 122 pairs.
+
+Run with Python 3.9 or later from the repository root. The script writes TSV files in the output directory.
+
+```sh
+python3 soil_analysis/support.py "$OUT"
+```
+
+## Supporting measurements
+
+The qPCR sheet uses the three technical replicates per pool in inputs/qPCR_replicates.tsv. Library IDs match the paired soil keys. There are 123 complete pairs among 144 positions, with more copies in eDNA in 122 pairs.
+
+Run with Python 3.9 or later from the repository root. The script writes TSV files in the output directory.
+
+```sh
+python3 soil_analysis/support.py "$OUT"
+```
