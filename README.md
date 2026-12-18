@@ -5,7 +5,7 @@ R analysis scripts associated with Wang X. et al. (2024), **The effects of clima
 ## Soil analyses · Chapter 2
 
 - [Soil analysis code](soil_analysis/README.md) reproduces the bacterial soil models in Figure 7, the soil summaries and pairwise correlations in A1–A2, and the module and genus correlations in A9–A12. Start with the corrected [soil table](soil_analysis/inputs/soil.tsv).
-- [Zenodo 1.1.2](https://doi.org/10.5281/zenodo.25368469) provides **Tables A1–A8** and the supporting soil results. Table A7 reports bacterial composition tests and A8 gives diversity and AD3 abundance for 257 libraries. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
+- [Zenodo 1.1.3](https://doi.org/10.5281/zenodo.25375336) provides **Tables A1–A8** and the supporting soil results. Table A7 reports bacterial composition tests and A8 gives diversity and AD3 abundance for 257 libraries. The supplementary figures appear in the dissertation. See also [all data releases](https://doi.org/10.5281/zenodo.23192642).
 - The environmental analyses use depth and ten soil properties. They use the revised Santa Gracia depth assignments and exclude soil phosphorus assays and derived ratios.
 - [Raw amplicon reads in ENA PRJEB73502](https://www.ebi.ac.uk/ena/browser/view/PRJEB73502).
 - Related repositories for [archaea](https://github.com/Xiuling-Wang/chile-soil-archaea) and [metagenomics](https://github.com/Xiuling-Wang/chile-soil-metagenomics).
