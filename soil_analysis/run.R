@@ -135,15 +135,27 @@ save_table(data.frame(module=terms$first,pH_r=ph$r[ii],pH_p=ph$p[ii],
                       level=terms$second,r=terms$r,p=terms$p,n=terms$n,
                       adjustment=terms$adjustment),"Module_environment.tsv")
 # A7 separates profile contrasts from the 219-library model.
-pr <- panel("Table A7","A3:G7")
-sm <- panel("Table A7","A11:C14")
+pr <- panel("Table A7","A3:G10")
+sm <- panel("Table A7","A14:C17")
 lib <- panel("Table A8","A3:J260")
-stopifnot(nrow(pr)==4L,all(pr[[2]]==12L),all(pr[[3]]==c(116,12,76,116)),
+stopifnot(nrow(pr)==7L,all(pr[[2]]==12L),all(pr[[3]]==c(116,116,12,12,76,76,116)),
           all(sm[[2]]==219L),all(sm[[1]]==c("Site","Depth","DNA pool")),
           all(pr[[6]]>=0 & pr[[6]]<=1),all(pr[[7]]>=0 & pr[[7]]<=1),
           !anyDuplicated(lib[[5]]),nrow(lib)==257L,all(lib[[9]]>=0 & lib[[9]]<=9435))
 save_table(pr,"A7_profile_contrasts.tsv")
 save_table(sm,"A7_sample_model.tsv")
+# Some spreadsheet readers do not evaluate uncached formulas. Validate the
+# underlying AD3 formulas against the original read counts before using them.
+if (anyNA(lib[[10]])) {
+  sheet <- match("Table A8", readxl::excel_sheets(book))
+  entry <- sprintf("xl/worksheets/sheet%d.xml", sheet)
+  xml <- rawToChar(readBin(unz(book, entry, open="rb"), "raw", n=10000000))
+  missing_rows <- which(is.na(lib[[10]]))
+  stopifnot(all(vapply(missing_rows + 3L, function(i) {
+    grepl(sprintf('<c r="J%d"[^>]*><f>I%d/9435[*]100</f>',i,i),xml)
+  },logical(1))))
+  lib[[10]][missing_rows] <- 100 * lib[[9]][missing_rows] / 9435
+}
 agree(100*lib[[9]]/9435,lib[[10]],"A8 AD3 percentages")
 key <- paste(lib[[1]],lib[[2]],lib[[3]])
 ii <- which(lib[[4]]=="iDNA")
