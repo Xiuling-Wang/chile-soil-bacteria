@@ -19,7 +19,3 @@ The root-level R scripts preserve the published study. [Earlier analyses](disser
 ## Supporting measurements
 
 Paired bacterial 16S rRNA gene copy numbers and ratios (Figure A8). See [reproduction instructions](soil_analysis/README.md#supporting-measurements).
-
-## Supporting measurements
-
-Paired bacterial 16S rRNA gene copy numbers and ratios (Figure A8). See [reproduction instructions](soil_analysis/README.md#supporting-measurements).
